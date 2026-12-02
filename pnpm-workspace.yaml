@@ -2,8 +2,8 @@ allowBuilds:
   esbuild: true
   workerd: true
 overrides:
-  vitest: 4.1.12
-  '@vitest/mocker': 4.1.12
+  vitest: '>=4.1.12'
+  '@vitest/mocker': '>=4.1.12'
   brace-expansion@1: '>=1.1.21'
   cross-spawn: '>=7.1.0'
   js-yaml@4: '>=4.3.2'

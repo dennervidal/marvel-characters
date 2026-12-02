@@ -863,27 +863,25 @@ const STATS: { key: keyof Powerstats; label: string }[] = [
 ---
 
 <div class='flex flex-col gap-3'>
-  {
-    STATS.map(({ key, label }) => {
-      const raw = powerstats[key]
-      const numeric = Number(raw)
-      const width =
-        Number.isFinite(numeric) && raw !== '-'
-          ? Math.max(0, Math.min(100, numeric))
-          : 0
-      return (
-        <div>
-          <div class='mb-1 flex justify-between text-xs font-bold uppercase tracking-wider'>
-            <span>{label}</span>
-            <span>{raw && raw !== '-' ? raw : '-'}</span>
-          </div>
-          <div class='h-2 border-2 border-ink bg-gray-light'>
-            <div class='h-full bg-ink' style={{ width: `${width}%` }} />
-          </div>
+  {STATS.map(({ key, label }) => {
+    const raw = powerstats[key]
+    const numeric = Number(raw)
+    const width =
+      Number.isFinite(numeric) && raw !== '-'
+        ? Math.max(0, Math.min(100, numeric))
+        : 0
+    return (
+      <div>
+        <div class='mb-1 flex justify-between text-xs font-bold uppercase tracking-wider'>
+          <span>{label}</span>
+          <span>{raw && raw !== '-' ? raw : '-'}</span>
         </div>
-      )
-    })
-  }
+        <div class='h-2 border-2 border-ink bg-gray-light'>
+          <div class='h-full bg-ink' style={{ width: `${width}%` }} />
+        </div>
+      </div>
+    )
+  })}
 </div>
 ```
 
@@ -998,110 +996,90 @@ const workRows: Array<[string, string]> = [
   <div class='mx-auto max-w-5xl px-4 py-8'>
     <div class='grid gap-8 md:grid-cols-12'>
       <section class='md:col-span-4'>
-        {
-          imageUrl && (
-            <img
-              src={imageUrl}
-              alt={hero.name ?? 'character thumbnail'}
-              width={490}
-              height={490}
-              class='h-auto w-full border-[3px] border-ink'
-            />
-          )
-        }
+        {imageUrl && (
+          <img
+            src={imageUrl}
+            alt={hero.name ?? 'character thumbnail'}
+            width={490}
+            height={490}
+            class='h-auto w-full border-[3px] border-ink'
+          />
+        )}
       </section>
       <section class='md:col-span-8'>
-        <h1
-          class='border-[3px] border-ink bg-yellow px-4 py-2 text-3xl font-bold uppercase text-ink'
-        >
+        <h1 class='border-[3px] border-ink bg-yellow px-4 py-2 text-3xl font-bold uppercase text-ink'>
           {hero.name}
         </h1>
-        {
-          fullName && (
-            <p class='mt-2 text-sm font-bold uppercase tracking-wider text-muted'>
-              {fullName}
-            </p>
-          )
-        }
-        {
-          aliases.length > 0 && (
-            <p class='mt-1 text-sm'>Also known as: {aliases.join(', ')}</p>
-          )
-        }
-        {
-          (publisher || alignment) && (
-            <div class='mt-4 flex flex-wrap gap-2'>
-              {publisher && (
-                <span class='border-2 border-ink bg-surface px-2 py-1 text-xs font-bold uppercase'>
-                  {publisher}
-                </span>
-              )}
-              {alignment && (
-                <span class='border-2 border-ink bg-surface px-2 py-1 text-xs font-bold uppercase'>
-                  {alignment}
-                </span>
-              )}
-            </div>
-          )
-        }
+        {fullName && (
+          <p class='mt-2 text-sm font-bold uppercase tracking-wider text-muted'>
+            {fullName}
+          </p>
+        )}
+        {aliases.length > 0 && (
+          <p class='mt-1 text-sm'>Also known as: {aliases.join(', ')}</p>
+        )}
+        {(publisher || alignment) && (
+          <div class='mt-4 flex flex-wrap gap-2'>
+            {publisher && (
+              <span class='border-2 border-ink bg-surface px-2 py-1 text-xs font-bold uppercase'>
+                {publisher}
+              </span>
+            )}
+            {alignment && (
+              <span class='border-2 border-ink bg-surface px-2 py-1 text-xs font-bold uppercase'>
+                {alignment}
+              </span>
+            )}
+          </div>
+        )}
         <h2 class='mt-8 text-xl font-bold uppercase'>Powerstats</h2>
         <div class='mt-4'>
           <PowerStats powerstats={hero.powerstats ?? {}} />
         </div>
         <h2 class='mt-8 text-xl font-bold uppercase'>Biography</h2>
         <dl class='mt-2'>
-          {
-            biographyRows.map(([label, value]) => (
-              <div class='border-b border-line py-2'>
-                <dt class='text-xs font-bold uppercase tracking-wider text-muted'>
-                  {label}
-                </dt>
-                <dd class='mt-1 text-sm'>{value}</dd>
-              </div>
-            ))
-          }
+          {biographyRows.map(([label, value]) => (
+            <div class='border-b border-line py-2'>
+              <dt class='text-xs font-bold uppercase tracking-wider text-muted'>
+                {label}
+              </dt>
+              <dd class='mt-1 text-sm'>{value}</dd>
+            </div>
+          ))}
         </dl>
         <h2 class='mt-8 text-xl font-bold uppercase'>Appearance</h2>
         <dl class='mt-2'>
-          {
-            appearanceRows.map(([label, value]) => (
-              <div class='border-b border-line py-2'>
-                <dt class='text-xs font-bold uppercase tracking-wider text-muted'>
-                  {label}
-                </dt>
-                <dd class='mt-1 text-sm'>{value}</dd>
-              </div>
-            ))
-          }
+          {appearanceRows.map(([label, value]) => (
+            <div class='border-b border-line py-2'>
+              <dt class='text-xs font-bold uppercase tracking-wider text-muted'>
+                {label}
+              </dt>
+              <dd class='mt-1 text-sm'>{value}</dd>
+            </div>
+          ))}
         </dl>
         <h2 class='mt-8 text-xl font-bold uppercase'>Work</h2>
         <dl class='mt-2'>
-          {
-            workRows.map(([label, value]) => (
-              <div class='border-b border-line py-2'>
-                <dt class='text-xs font-bold uppercase tracking-wider text-muted'>
-                  {label}
-                </dt>
-                <dd class='mt-1 text-sm'>{value}</dd>
-              </div>
-            ))
-          }
+          {workRows.map(([label, value]) => (
+            <div class='border-b border-line py-2'>
+              <dt class='text-xs font-bold uppercase tracking-wider text-muted'>
+                {label}
+              </dt>
+              <dd class='mt-1 text-sm'>{value}</dd>
+            </div>
+          ))}
         </dl>
         <h2 class='mt-8 text-xl font-bold uppercase'>Connections</h2>
-        {
-          affiliation && (
-            <p class='mt-2 text-[15px] leading-relaxed'>
-              <span class='font-bold'>Group affiliation:</span> {affiliation}
-            </p>
-          )
-        }
-        {
-          relatives && (
-            <p class='mt-2 text-[15px] leading-relaxed'>
-              <span class='font-bold'>Relatives:</span> {relatives}
-            </p>
-          )
-        }
+        {affiliation && (
+          <p class='mt-2 text-[15px] leading-relaxed'>
+            <span class='font-bold'>Group affiliation:</span> {affiliation}
+          </p>
+        )}
+        {relatives && (
+          <p class='mt-2 text-[15px] leading-relaxed'>
+            <span class='font-bold'>Relatives:</span> {relatives}
+          </p>
+        )}
       </section>
     </div>
   </div>

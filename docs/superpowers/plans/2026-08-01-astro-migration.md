@@ -282,7 +282,9 @@ import MainLayout from '@/layouts/MainLayout.astro'
   <main class='mx-auto max-w-5xl px-4 py-8 text-center'>
     <h1 class='text-6xl font-bold'>404</h1>
     <p class='mt-4'>Ainda nada aqui, :(</p>
-    <a href='/' class='mt-6 inline-block underline'>Volte aqui</a>
+    <a href='/' class='mt-6 inline-block underline'>
+      Volte aqui
+    </a>
   </main>
 </MainLayout>
 ```
@@ -1987,30 +1989,28 @@ const { comics = [] } = Astro.props as { comics?: Comic[] }
 ---
 
 <ul class='grid grid-cols-2 gap-4 md:grid-cols-3'>
-  {
-    comics.map(comic => {
-      const src = comic.thumbnail?.path
-        ? `${comic.thumbnail.path.replace(/^http:/, 'https:')}.${comic.thumbnail.extension}`
-        : undefined
-      return (
-        <li key={`${comic.title}-${comic.id}`}>
-          {src && (
-            <a href={src} target='_blank' rel='noreferrer'>
-              <img
-                src={src}
-                alt={comic.title ?? 'comic thumbnail'}
-                width={100}
-                height={150}
-                class='h-auto w-full object-cover'
-                loading='lazy'
-              />
-            </a>
-          )}
-          <p class='mt-1 text-sm'>{comic.title}</p>
-        </li>
-      )
-    })
-  }
+  {comics.map(comic => {
+    const src = comic.thumbnail?.path
+      ? `${comic.thumbnail.path.replace(/^http:/, 'https:')}.${comic.thumbnail.extension}`
+      : undefined
+    return (
+      <li key={`${comic.title}-${comic.id}`}>
+        {src && (
+          <a href={src} target='_blank' rel='noreferrer'>
+            <img
+              src={src}
+              alt={comic.title ?? 'comic thumbnail'}
+              width={100}
+              height={150}
+              class='h-auto w-full object-cover'
+              loading='lazy'
+            />
+          </a>
+        )}
+        <p class='mt-1 text-sm'>{comic.title}</p>
+      </li>
+    )
+  })}
 </ul>
 ```
 
@@ -2060,31 +2060,25 @@ const thumbnailSrc = character.thumbnail?.path
   <main class='mx-auto max-w-5xl px-4 py-8'>
     <div class='grid gap-8 md:grid-cols-12'>
       <section class='md:col-span-4'>
-        {
-          thumbnailSrc && (
-            <img
-              src={thumbnailSrc}
-              alt={character.name ?? 'character thumbnail'}
-              width={490}
-              height={490}
-              class='h-auto w-full border-[3px] border-ink'
-            />
-          )
-        }
+        {thumbnailSrc && (
+          <img
+            src={thumbnailSrc}
+            alt={character.name ?? 'character thumbnail'}
+            width={490}
+            height={490}
+            class='h-auto w-full border-[3px] border-ink'
+          />
+        )}
       </section>
       <section class='md:col-span-8'>
-        <h1
-          class='border-[3px] border-ink bg-yellow px-4 py-2 text-3xl font-bold uppercase text-ink'
-        >
+        <h1 class='border-[3px] border-ink bg-yellow px-4 py-2 text-3xl font-bold uppercase text-ink'>
           {character.name}
         </h1>
-        {
-          character.description && (
-            <p class='mt-4 text-[15px] leading-relaxed'>
-              {character.description}
-            </p>
-          )
-        }
+        {character.description && (
+          <p class='mt-4 text-[15px] leading-relaxed'>
+            {character.description}
+          </p>
+        )}
         <h2 class='mt-8 text-xl font-semibold'>Comics appearance</h2>
         <div class='mt-4'>
           <ComicPreview comics={comics} />
@@ -2137,7 +2131,6 @@ git commit -m "feat: migrate details page to prerendered astro route with fallba
 
 ```astro
 ---
-
 ---
 
 <header class='fixed inset-x-0 top-0 z-10 border-b border-line bg-surface'>
